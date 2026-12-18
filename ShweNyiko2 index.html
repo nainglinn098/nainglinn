@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ရွှေညီကို - လက်ဖက်ရည်နှင့် စားဖွယ်စုံ</title>
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --dark-red: #b71c1c;
+            --accent-gold: #ffc107;
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pyidaungsu', 'Myanmar Text', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ဖုန်းနံပါတ် Link ပုံစံ */
+        .phone-link {
+            color: var(--primary-red);
+            font-weight: bold;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .phone-link:hover {
+            color: var(--dark-red);
+        }
+
+        /* KBZPay Button ပုံစံ */
+        .kpay-btn {
+            background-color: #ed1c24;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        /* QR Code ပုံစံ (မူလက ပိတ်ထားမည်) */
+        .qr-modal {
+            display: none; 
+            margin-top: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            background: #fff;
+        }
+
+        .close-btn {
+            border: none;
+            background: none;
+            color: red;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--primary-red, #d32f2f);
+            padding: 5px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section (Home) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.postimg.cc/mkhRRnS0/Tea-20260719-071254-0000.png') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e0a800;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-red);
+            font-size: 2.2rem;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-info h3 {
+            color: var(--dark-red);
+            margin-bottom: 10px;
+        }
+
+        .menu-info p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary-red);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-red, #b71c1c);
+            color: white;
+            text-align: center;
+            padding: 12px 10px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            white-space: nowrap;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://i.ibb.co/7d9wnsJD/Picsart-26-07-26-21-49-29-777.png" alt="လိုဂို">
+                <span>Shwe Nyi Ko 2</span>
+            </div>
+            <ul>
+                <li><a href="#home"></a></li>
+                <li><a href="#menu"></a></li>
+                <li><a href="#contact"></a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <h1>ရွှေညီကို 2<br><span style="font-size: 1.5rem; white-space: nowrap;">လက်ဖက်ရည်နှင့် စားဖွယ်စုံ</span></h1>
+        <p>မြန်မာ့ လက်ဖက်ရည်အရသာနှင့် <br>အခြားသော စားဖွယ်စုံများကို တစ်နေရာတည်းတွင် ခံစားလိုက်ပါ</p>
+        <a href="#menu" class="btn">မင်္ဂလာပါ</a>
+    </section>
+
+    <!-- Menu Section -->
+    <div class="container" id="menu">
+        <h2 class="section-title">Breakfast And Drinks</h2>
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card">
+                <img src="https://i.postimg.cc/tRLbrrTS/Green-International-Tea-Day-Intagram-Post-20260726-224015-0000.png" alt="လက်ဖက်ရည်">
+                <div class="menu-info">
+                    <h3>စပယ်ရှယ် လက်ဖက်ရည်</h3>
+                    <p>နို့ဆီ၊ နို့စိမ်းတို့ဖြင့် အထူးကျိုချက်ထားသော  <br>ရွှေညီကို ရိုးရာလက်ဖက်ရည်</p>
+                    <div class="price">၂,၀၀၀ ကျပ်</div>
+                    <button class="kpay-btn" onclick="document.getElementById('qr-1').style.display='block'">KBZPay ဖြင့် ငွေရှင်းရန်</button>
+                    <div id="qr-1" class="qr-modal">
+                        <p style="font-size: 12px;">ဤ QR Code ဖြင့် ငွေလွှဲပေးပါ:</p>
+                        <img src="https://i.postimg.cc/prbd3g4Y/IMG-20260812-194926-996.jpg" width="130" alt="KBZPay QR">
+                        <br><button class="close-btn" onclick="this.parentElement.style.display='none'">ပိတ်မည်</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 2 -->
+            <div class="menu-card">
+                <img src="https://i.postimg.cc/SQzFzWrL/Untitled-design-20260726-231343-0000.png" alt="လက်ဖက်ရည်">
+                <div class="menu-info">
+                    <h3>စပယ်ရှယ် ကော်ဖီ</h3>
+                    <p>နို့ဆီ၊ နို့စိမ်းတို့ဖြင့် အထူးကျိုချက်ထားသော  <br>ရွှေညီကို ကော်ဖီ</p>
+                    <div class="price">၂,၀၀၀ ကျပ်</div>
+                    <button class="kpay-btn" onclick="document.getElementById('qr-2').style.display='block'">KBZPay ဖြင့် ငွေရှင်းရန်</button>
+                    <div id="qr-2" class="qr-modal">
+                        <p style="font-size: 12px;">ဤ QR Code ဖြင့် ငွေလွှဲပေးပါ:</p>
+                        <img src="https://i.postimg.cc/prbd3g4Y/IMG-20260812-194926-996.jpg" width="130" alt="KBZPay QR">
+                        <br><button class="close-btn" onclick="this.parentElement.style.display='none'">ပိတ်မည်</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Item 3 -->
+            <div class="menu-card">
+                <img src="https://i.postimg.cc/4dD01S5M/Green-and-Beige-Burger-Photo-Creative-Promotional-Poster-20260726-222332-0000.png" alt="စမူဆာ">
+                <div class="menu-info">
+                    <h3>စမူဆာ</h3>
+                    <p> ကြက်သွန်၊ အာလူးပြုပ်ထားသဖြင့် ခံတွင်းတွေ့စေမည့် အရသာ</p>
+                    <div class="price">၅,၀၀ ကျပ်</div>
+                    <button class="kpay-btn" onclick="document.getElementById('qr-3').style.display='block'">KBZPay ဖြင့် ငွေရှင်းရန်</button>                    
+                    <div id="qr-3" class="qr-modal">
+                        <p style="font-size: 12px;">ဤ QR Code ဖြင့် ငွေလွှဲပေးပါ:</p>
+                        <img src="https://i.postimg.cc/prbd3g4Y/IMG-20260812-194926-996.jpg" width="130" alt="KBZPay QR">
+                        <br><button class="close-btn" onclick="this.parentElement.style.display='none'">ပိတ်မည်</button>
+                    </div>
+                </div>
